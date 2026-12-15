@@ -9,6 +9,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Montrer le masquage du secret TEST
+        env:
+          TEST: ${{ secrets.TEST }}
+        run: echo "Valeur reçue = $TEST"
+        
       - name: Récupérer le code
         uses: actions/checkout@v6
 
