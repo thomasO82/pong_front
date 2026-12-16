@@ -16,7 +16,7 @@ jobs:
         run: npm ci
 
       - name: Lancer les tests
-        run: npm test -- --verbose --json --outputFile=test-result.json
+        run: npm test &> test-result.json
 
       - name: Archiver les resultats
         uses: actions/upload-artifact@v4
