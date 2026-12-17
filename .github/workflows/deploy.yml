@@ -1,0 +1,11 @@
+name: Deploiement
+
+on:
+  pull_request:
+    branches: [main]
+    types: [closed]
+
+jobs:
+  deploy:
+    if: github.event.pull_request.merged == true
+    uses: thomasO82/pong_infra/.github/workflows/deploy.yml@main
