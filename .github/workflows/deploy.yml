@@ -8,4 +8,9 @@ on:
 jobs:
   deploy:
     if: github.event.pull_request.merged == true
-    uses: thomasO82/pong_infra/.github/workflows/deploy.yml@main
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lancer le workflow infra
+        env:
+          GH_TOKEN: ${{ secrets.PONG_INFRA_TOKEN }}
+        run: gh workflow run deploy.yml --repo thomasO82/pong_infra --ref main
