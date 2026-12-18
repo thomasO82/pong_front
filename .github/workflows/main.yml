@@ -22,13 +22,14 @@ jobs:
         run: npm ci
 
       - name: Lancer les tests
-        run: npm test -- --verbose --json --outputFile=test-results.json
+        run: npm test -- --run --reporter=json --outputFile=test-results.json
 
       - name: Archiver les résultats
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: resultats-tests-front
-          path: test-results.log
+          path: test-results.json
 
         
     
